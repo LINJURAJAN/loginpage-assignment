@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body {
+    background-color: black;
+   
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;  
+}
+
+
+
+.whole {
+    display: flex;
+    gap: 40px;
+    color: white;
+    align-items: center;
+    border:1px solid white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px; 
+}
+
+img {
+    border-radius: 20px;
+}
+
+h1 {
+    color: beige;
+    margin: 0;
+}
+button{
+   
+    height:20px;
+    width:50px;
+}
+.BTN{
+height:22px;
+    width:53px;
+}
+    </style>
+</head>
+<body>
+
+<br>
+<br>
+<br>
+<br>
+<h1>Hey Solve this Captcha</h1>
+    <div class="whole">
+        <div class="left">
+            <img src="2fingersleft.png" width="200" height="200" id="leftimg">
+        </div>
+        <div class="right">
+            <img src="Screenshot 2025-08-07 124722.png" width="200" height="200" id="rightimg">
+            <br>
+        </div>
+    </div>
+    <br>
+<center>
+            <button onclick="prev()">Left</button>
+            <button class="BTN">Submit</button>
+            <button onclick="forward()">Right</button>
+</center>
+
+<script>
+
+let array = ["Screenshot 2025-08-07 124722.png","fistbump.png","2fingersleft.png","image3pointing.png","left1.png"];
+
+let left = document.getElementById("leftimg");
+let right = document.getElementById("rightimg");
+let submitBtn = document.querySelector(".BTN");
+
+let i = 0; 
+
+function forward() {
+    i = i + 1;
+    if (i >= array.length) {
+        i = 0;
+    }
+    right.src = array[i];
+    submitBtn.style.backgroundColor = ""; 
+}
+
+function prev() {
+    i = i - 1;
+    if (i < 0) {
+        i = array.length - 1;
+    }
+    right.src = array[i];
+    submitBtn.style.backgroundColor = ""; 
+}
+
+submitBtn.onclick = function() {
+    let leftName = "2fingersleft.png"; 
+    let leftIndex = -1;
+
+    
+    for (let j = 0; j < array.length; j++) {
+        if (array[j] === leftName) {
+            leftIndex = j;
+        }
+    }
+
+    
+    if (leftIndex === i) {
+        submitBtn.style.backgroundColor = "green";
+    } else {
+        submitBtn.style.backgroundColor = "red";
+    }
+}
+</script>
+
+</body>
+</html>
