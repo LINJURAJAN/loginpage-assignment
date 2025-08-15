@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<style>
+    form{
+        padding-top: 10px;
+    }
+    div{
+        border: 1px solid white;
+        width: 400px;
+        height:400px;
+        padding-top: 150px;
+        background-color: rgb(9, 28, 28);
+    }
+    body{
+        color:white;
+        background-color: black;
+    }
+</style>
+<body>
+<center>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div>
+<h2>Login form</h2>
+
+<form id="loginForm">
+    <label>Username:</label>
+    <input type="text" id="user"> <p id="p1"></p><br>
+   
+    <label>Password:</label>
+    <input type="password" id="password"> <p id="p2"></p><br>
+   
+    
+    <button type="submit">Login</button>
+</form>
+</div>
+</center>
+<script>
+document.getElementById("loginForm").onsubmit = function(e) {
+    e.preventDefault(); 
+
+    var username = document.getElementById("user").value;
+    var password = document.getElementById("password").value;
+
+    
+    var userr = /^.{6,}$/;
+
+   
+    var passwordr = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\W_]).{6,}$/;
+
+    var userresult = username.search(userr);
+    var passresult = password.search(passwordr);
+
+    if (userresult == -1) {
+    document.getElementById("p1").innerHTML = "Username must be atleast 6 characters";
+    }
+   
+    else if (passresult == -1) {
+        document.getElementById("p2").innerHTML = "Password must be atleast 6 characters with 1 uppercase, 1 lowercase, 1 number, and 1 symbol";
+   
+    }
+    else {
+        alert("✅ Login successful");
+    }
+};
+</script>
+
+</body>
+</html>
+
